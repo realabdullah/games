@@ -6,16 +6,24 @@ import DoodleHost from './doodle/DoodleHost.svelte';
 import DoodlePlayer from './doodle/DoodlePlayer.svelte';
 import EmojiHost from './emoji/EmojiHost.svelte';
 import EmojiPlayer from './emoji/EmojiPlayer.svelte';
+import FakeItHost from './fakeit/FakeItHost.svelte';
+import FakeItPlayer from './fakeit/FakeItPlayer.svelte';
 import FindItHost from './findit/FindItHost.svelte';
 import FindItPlayer from './findit/FindItPlayer.svelte';
 import HangmanHost from './hangman/HangmanHost.svelte';
 import HangmanPlayer from './hangman/HangmanPlayer.svelte';
 import IcebreakersHost from './icebreakers/IcebreakersHost.svelte';
 import IcebreakersPlayer from './icebreakers/IcebreakersPlayer.svelte';
+import ImpostorHost from './impostor/ImpostorHost.svelte';
+import ImpostorPlayer from './impostor/ImpostorPlayer.svelte';
 import MathsHost from './maths/MathsHost.svelte';
 import MathsPlayer from './maths/MathsPlayer.svelte';
 import MemoryHost from './memory/MemoryHost.svelte';
 import MemoryPlayer from './memory/MemoryPlayer.svelte';
+import NpatHost from './npat/NpatHost.svelte';
+import NpatPlayer from './npat/NpatPlayer.svelte';
+import SameBrainHost from './samebrain/SameBrainHost.svelte';
+import SameBrainPlayer from './samebrain/SameBrainPlayer.svelte';
 import TriviaHost from './trivia/TriviaHost.svelte';
 import TriviaPlayer from './trivia/TriviaPlayer.svelte';
 import type { GameSetting, GameStream, GameUi } from './types';
@@ -157,6 +165,44 @@ export const gameUi: Record<string, GameUi> = {
 		settings: [
 			{ key: 'level', label: s.level, options: [1, 2, 3], default: 1, labels: s.levels },
 			{ key: 'rounds', label: s.rounds, options: [4, 6, 8], default: 6 }
+		]
+	},
+	impostor: {
+		Host: ImpostorHost,
+		Player: ImpostorPlayer,
+		settings: [
+			flavour,
+			{ key: 'rounds', label: s.rounds, options: [2, 3, 5], default: 3 },
+			{ key: 'clueSeconds', label: s.clueSeconds, options: [25, 35, 50], default: 35 },
+			{ key: 'voteSeconds', label: s.voteSeconds, options: [20, 30, 45], default: 30 }
+		]
+	},
+	npat: {
+		Host: NpatHost,
+		Player: NpatPlayer,
+		settings: [
+			{ key: 'rounds', label: s.rounds, options: [3, 5, 8], default: 5 },
+			{ key: 'writeSeconds', label: s.writeSeconds, options: [30, 45, 60], default: 45 },
+			{ key: 'reviewSeconds', label: s.reviewSeconds, options: [20, 25, 40], default: 25 }
+		]
+	},
+	samebrain: {
+		Host: SameBrainHost,
+		Player: SameBrainPlayer,
+		settings: [
+			flavour,
+			{ key: 'rounds', label: s.rounds, options: [4, 6, 8], default: 6 },
+			{ key: 'writeSeconds', label: s.writeSeconds, options: [20, 25, 40], default: 25 }
+		]
+	},
+	fakeit: {
+		Host: FakeItHost,
+		Player: FakeItPlayer,
+		settings: [
+			flavour,
+			{ key: 'rounds', label: s.rounds, options: [3, 5, 8], default: 5 },
+			{ key: 'writeSeconds', label: s.writeSeconds, options: [30, 40, 60], default: 40 },
+			{ key: 'voteSeconds', label: s.voteSeconds, options: [20, 25, 40], default: 25 }
 		]
 	}
 };

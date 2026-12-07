@@ -2,12 +2,16 @@ import { anagram } from '@games/anagram';
 import { clock } from '@games/clock';
 import { doodle } from '@games/doodle';
 import { emoji } from '@games/emoji';
+import { fakeIt } from '@games/fakeit';
 import { findIt } from '@games/findit';
 import type { GameMeta, GameMode, GameTag } from '@games/engine';
 import { hangman } from '@games/hangman';
 import { icebreakers } from '@games/icebreakers';
+import { impostor } from '@games/impostor';
 import { maths } from '@games/maths';
 import { memory } from '@games/memory';
+import { npat } from '@games/npat';
+import { sameBrain } from '@games/samebrain';
 import { trivia } from '@games/trivia';
 import { wit } from '@games/wit';
 import { wordRace } from '@games/wordrace';
@@ -54,7 +58,11 @@ export const catalog: CatalogEntry[] = [
 	live(clock.meta, { motif: 'quarters', dye: 'kola' }),
 	live(findIt.meta, { motif: 'seeds', dye: 'plum' }),
 	live(anagram.meta, { motif: 'scales', dye: 'indigo' }),
-	live(memory.meta, { motif: 'diamonds', dye: 'lagoon' })
+	live(memory.meta, { motif: 'diamonds', dye: 'lagoon' }),
+	live(impostor.meta, { motif: 'rings', dye: 'plum' }),
+	live(npat.meta, { motif: 'bands', dye: 'kola' }),
+	live(sameBrain.meta, { motif: 'stripes', dye: 'forest' }),
+	live(fakeIt.meta, { motif: 'dots', dye: 'madder' })
 ];
 
 const dyes = new Map<string, Dye>(catalog.map((g) => [g.id, g.dye]));

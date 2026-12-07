@@ -207,7 +207,11 @@ export const t = {
 			matches: 'Matches',
 			turnSeconds: 'Seconds per move',
 			botLevel: 'Computer',
-			botLevels: { 1: 'Easy', 2: 'Medium', 3: 'Unbeatable' } as Record<number, string>
+			botLevels: { 1: 'Easy', 2: 'Medium', 3: 'Unbeatable' } as Record<number, string>,
+			clueSeconds: 'Seconds per clue',
+			voteSeconds: 'Seconds to vote',
+			writeSeconds: 'Seconds to write',
+			reviewSeconds: 'Seconds to review'
 		}
 	},
 	icebreakers: {
@@ -420,6 +424,62 @@ export const t = {
 		wins: (name: string) => `${name} wins!`,
 		draw: 'It’s a draw!',
 		cell: (i: number, mark: string | null) => `Cell ${i + 1}${mark ? `, ${mark}` : ', empty'}`
+	},
+	impostor: {
+		howTo: 'Everyone gets the same secret word except one impostor. Give a clue, then vote them out.',
+		category: (c: string) => `Category: ${c}`,
+		yourWord: 'Your secret word',
+		giveClue: 'Give a one-word or short clue on your phone',
+		cluePlaceholder: 'Give a subtle clue…',
+		dontSayWord: 'Don’t give away the word itself!',
+		clueIn: (text: string) => `Your clue: “${text}”`,
+		noClue: 'No clue',
+		whoIsImpostor: 'Who is the impostor?',
+		votedFor: (name: string) => `You voted for ${name}`,
+		caught: (name: string) => `${name} was the impostor — caught!`,
+		escaped: (name: string) => `${name} was the impostor — escaped!`,
+		crewWord: 'Crew word',
+		impostorWord: 'Impostor word',
+		votes: (n: number) => (n === 1 ? '1 vote' : `${n} votes`)
+	},
+	npat: {
+		howTo: 'One letter, five categories. Unique answers score 100; shared answers score 50.',
+		letterIs: (l: string) => `Letter ${l}`,
+		fillOnPhone: 'Fill in all five categories on your phone',
+		submitAll: 'Lock in answers',
+		reviewTitle: 'Review & challenge',
+		reviewHint: 'Tap an answer to challenge it if it doesn’t fit.',
+		challenge: 'Challenge',
+		challenged: 'Challenged',
+		flags: (n: number) => (n === 1 ? '1 flag' : `${n} flags`),
+		rejected: 'Rejected',
+		wrongLetter: 'Wrong letter',
+		ready: 'I’m ready',
+		readyDone: 'Ready! Waiting for the others…',
+		noValidAnswers: 'No valid answers this round.'
+	},
+	samebrain: {
+		howTo: 'Type the first answer that comes to mind. Match the crowd to score.',
+		writeOnPhone: 'Send your answer on your phone',
+		placeholder: 'Think like the room…',
+		yourAnswer: 'Your answer',
+		hiveMind: 'Hive Mind! +100',
+		loneWolf: 'No match',
+		matched: (n: number) => (n === 1 ? '1 player' : `${n} players`)
+	},
+	fakeit: {
+		howTo: 'Write a convincing fake answer for the blank. Spot the real truth to score.',
+		writeOnPhone: 'Write a believable lie on your phone',
+		placeholder: 'Make it sound true…',
+		yourLie: 'Your fake answer',
+		tooClose: 'That’s the real answer! Write a lie instead.',
+		lieIn: (text: string) => `Your lie: “${text}”`,
+		spotTruth: 'Spot the truth',
+		yours: 'Yours',
+		voted: 'Vote in!',
+		truthBadge: 'The truth',
+		writtenBy: (names: string) => `Written by ${names}`,
+		fooledBy: (names: string) => `Fooled: ${names}`
 	},
 	solo: {
 		title: (game: string) => `${game}: solo`,

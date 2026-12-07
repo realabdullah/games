@@ -56,3 +56,30 @@ export interface AnagramWord {
 	word: string;
 	category: string | null;
 }
+
+/** A secret word and close decoy for Impostor, plus a broad category hint. */
+export interface ImpostorPair {
+	word: string;
+	decoy: string;
+	category: string;
+}
+
+export interface ImpostorPack {
+	id: string;
+	title: string;
+	items: ImpostorPair[];
+}
+
+/** A surprising true fact with a blank (`_____`) for Fake It. */
+export interface FakeItPrompt {
+	prompt: string;
+	answer: string;
+	category: string;
+	also?: string[];
+}
+
+export interface FakeItPack {
+	id: string;
+	title: string;
+	items: FakeItPrompt[];
+}

@@ -21,6 +21,10 @@ COPY packages/games/anagram/package.json packages/games/anagram/
 COPY packages/games/clock/package.json packages/games/clock/
 COPY packages/games/findit/package.json packages/games/findit/
 COPY packages/games/memory/package.json packages/games/memory/
+COPY packages/games/impostor/package.json packages/games/impostor/
+COPY packages/games/npat/package.json packages/games/npat/
+COPY packages/games/samebrain/package.json packages/games/samebrain/
+COPY packages/games/fakeit/package.json packages/games/fakeit/
 RUN bun install --frozen-lockfile
 COPY . .
 # Optional: your self-hosted GoatCounter, e.g. https://stats.example.com

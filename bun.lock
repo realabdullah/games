@@ -21,12 +21,16 @@
         "@games/doodle": "workspace:*",
         "@games/emoji": "workspace:*",
         "@games/engine": "workspace:*",
+        "@games/fakeit": "workspace:*",
         "@games/findit": "workspace:*",
         "@games/hangman": "workspace:*",
         "@games/icebreakers": "workspace:*",
+        "@games/impostor": "workspace:*",
         "@games/maths": "workspace:*",
         "@games/memory": "workspace:*",
+        "@games/npat": "workspace:*",
         "@games/protocol": "workspace:*",
+        "@games/samebrain": "workspace:*",
         "@games/trivia": "workspace:*",
         "@games/wit": "workspace:*",
         "@games/wordrace": "workspace:*",
@@ -51,12 +55,16 @@
         "@games/doodle": "workspace:*",
         "@games/emoji": "workspace:*",
         "@games/engine": "workspace:*",
+        "@games/fakeit": "workspace:*",
         "@games/findit": "workspace:*",
         "@games/hangman": "workspace:*",
         "@games/icebreakers": "workspace:*",
+        "@games/impostor": "workspace:*",
         "@games/maths": "workspace:*",
         "@games/memory": "workspace:*",
+        "@games/npat": "workspace:*",
         "@games/protocol": "workspace:*",
+        "@games/samebrain": "workspace:*",
         "@games/trivia": "workspace:*",
         "@games/wit": "workspace:*",
         "@games/wordrace": "workspace:*",
@@ -130,6 +138,16 @@
         "@types/bun": "latest",
       },
     },
+    "packages/games/fakeit": {
+      "name": "@games/fakeit",
+      "dependencies": {
+        "@games/content": "workspace:*",
+        "@games/engine": "workspace:*",
+      },
+      "devDependencies": {
+        "@types/bun": "latest",
+      },
+    },
     "packages/games/findit": {
       "name": "@games/findit",
       "dependencies": {
@@ -159,6 +177,16 @@
         "@types/bun": "latest",
       },
     },
+    "packages/games/impostor": {
+      "name": "@games/impostor",
+      "dependencies": {
+        "@games/content": "workspace:*",
+        "@games/engine": "workspace:*",
+      },
+      "devDependencies": {
+        "@types/bun": "latest",
+      },
+    },
     "packages/games/maths": {
       "name": "@games/maths",
       "dependencies": {
@@ -171,6 +199,26 @@
     "packages/games/memory": {
       "name": "@games/memory",
       "dependencies": {
+        "@games/engine": "workspace:*",
+      },
+      "devDependencies": {
+        "@types/bun": "latest",
+      },
+    },
+    "packages/games/npat": {
+      "name": "@games/npat",
+      "dependencies": {
+        "@games/content": "workspace:*",
+        "@games/engine": "workspace:*",
+      },
+      "devDependencies": {
+        "@types/bun": "latest",
+      },
+    },
+    "packages/games/samebrain": {
+      "name": "@games/samebrain",
+      "dependencies": {
+        "@games/content": "workspace:*",
         "@games/engine": "workspace:*",
       },
       "devDependencies": {
@@ -307,17 +355,25 @@
 
     "@games/engine": ["@games/engine@workspace:packages/engine"],
 
+    "@games/fakeit": ["@games/fakeit@workspace:packages/games/fakeit"],
+
     "@games/findit": ["@games/findit@workspace:packages/games/findit"],
 
     "@games/hangman": ["@games/hangman@workspace:packages/games/hangman"],
 
     "@games/icebreakers": ["@games/icebreakers@workspace:packages/games/icebreakers"],
 
+    "@games/impostor": ["@games/impostor@workspace:packages/games/impostor"],
+
     "@games/maths": ["@games/maths@workspace:packages/games/maths"],
 
     "@games/memory": ["@games/memory@workspace:packages/games/memory"],
 
+    "@games/npat": ["@games/npat@workspace:packages/games/npat"],
+
     "@games/protocol": ["@games/protocol@workspace:packages/protocol"],
+
+    "@games/samebrain": ["@games/samebrain@workspace:packages/games/samebrain"],
 
     "@games/trivia": ["@games/trivia@workspace:packages/games/trivia"],
 
@@ -389,7 +445,7 @@
 
     "@sveltejs/vite-plugin-svelte": ["@sveltejs/vite-plugin-svelte@7.3.1", "", { "dependencies": { "deepmerge": "^4.3.1", "magic-string": "^1.0.0", "obug": "^2.1.0", "vitefu": "^1.1.2" }, "peerDependencies": { "svelte": "^5.46.4", "vite": "^8.0.0-beta.7 || ^8.0.0" } }, "sha512-ZPsLN8B1e/En+Ak5s4V7srFDT532oS0qieLsQwu63NGKsS+iAjoO2Js1BochlHlglcU+Pt7WAO3C5Ee+4f6gVA=="],
 
-    "@types/bun": ["@types/bun@1.4.2", "", { "dependencies": { "bun-types": "1.4.2" } }, "sha512-GimotNn7+ZV0uVArItBbriZsR1oNf0+WTzPkdcFrzShI7k2norL0uzEaJT8T33dWr7O/c9ZDuAFQrctKCi72oQ=="],
+    "@types/bun": ["@types/bun@1.4.5", "", { "dependencies": { "bun-types": "1.4.5" } }, "sha512-DpgwNI9z0L1S0gtb45QLCWgwCUcMLnsHYMJHQvpNj7erGiCGBvpggltAIeARrtobNMKMuy0UP7i56tKKgwFs/Q=="],
 
     "@types/cookie": ["@types/cookie@0.6.0", "", {}, "sha512-4Kh9a6B2bQciAhf7FSuMRRkUWecJgJu9nPnx3yzpsfXX/c50REIqpHY4C82bXP90qrLtXtkDxTZosYO3UpOwlA=="],
 
@@ -405,7 +461,7 @@
 
     "buffer-from": ["buffer-from@1.1.2", "", {}, "sha512-E+XQCRwSbaaiChtv6k6Dwgc+bx+Bs6vuKJHHl5kox/BaKbhiXzqQOwK4cO22yElGp2OCmjwVhT3HmxgyPGnJfQ=="],
 
-    "bun-types": ["bun-types@1.4.2", "", { "dependencies": { "@types/node": "*" } }, "sha512-bxV1FgK7yBIzjRe5zBozIM4Bem11ZJcCXSrjWRG3YWLt8yFDePu4cLjpebO8OvPeIE9trbyPF4fuj3Cia4Fj3w=="],
+    "bun-types": ["bun-types@1.4.5", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-ECHn+9dhL3wv0G6u0+7dQvrnaimXiRDxxerYBmhTaLyJEEuvTPWk2Fye3XIf5Y++JIIiHKfQw4Z7V5D8KuiXbg=="],
 
     "chokidar": ["chokidar@4.0.3", "", { "dependencies": { "readdirp": "^4.0.1" } }, "sha512-Qgzu8kfBvo+cA4962jnP1KkS6Dop5NS6g7R5LFYJr4b8Ub94PPQXUksCw9PvXoeXPRRddRNC5C1JQUR2SMGtnA=="],
 

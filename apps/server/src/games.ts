@@ -1,11 +1,21 @@
-import { FLAVOUR, flavourItems, type Flavour, type TriviaPack } from '@games/content';
+import {
+	FLAVOUR,
+	flavourItems,
+	type FakeItPrompt,
+	type Flavour,
+	type ImpostorPair,
+	type TriviaPack
+} from '@games/content';
 import {
 	anagramPack,
 	doodlePack,
 	emojiPacks,
+	fakeItPacks,
 	findTriviaPack,
 	hangmanPack,
 	icebreakerPacks,
+	impostorPacks,
+	sameBrainPacks,
 	witPacks,
 	wordRacePack
 } from '@games/content/packs';
@@ -16,9 +26,13 @@ import { findIt, type FindItConfig } from '@games/findit';
 import { memory, type MemoryConfig } from '@games/memory';
 import { doodle, type DoodleConfig } from '@games/doodle';
 import { emoji, type EmojiConfig } from '@games/emoji';
+import { fakeIt, type FakeItConfig } from '@games/fakeit';
 import { hangman, type HangmanConfig } from '@games/hangman';
 import { icebreakers, type IcebreakersConfig } from '@games/icebreakers';
+import { impostor, type ImpostorConfig } from '@games/impostor';
 import { maths, type MathsConfig } from '@games/maths';
+import { npat, type NpatConfig } from '@games/npat';
+import { sameBrain, type SameBrainConfig } from '@games/samebrain';
 import { createWordRace, type WordRaceConfig } from '@games/wordrace';
 import { wit, type WitConfig } from '@games/wit';
 import { xo, type XoConfig } from '@games/xo';
@@ -324,6 +338,47 @@ export function createRegistry(packs?: PackStore): Registry {
 				// Rooms always have two or more people, so no computer player.
 				botLevel: 0
 			})
+		},
+		impostor: {
+			game: impostor,
+			content: () => ({ content: impostorPacks, flagged: false }),
+			config: (raw): Omit<ImpostorConfig, 'familyFilter'> & { flavour: number } => ({
+				rounds: clamp(raw?.rounds, 1, 8, impostor.defaultConfig.rounds),
+				clueSeconds: clamp(raw?.clueSeconds, 15, 90, impostor.defaultConfig.clueSeconds),
+				voteSeconds: clamp(raw?.voteSeconds, 15, 60, impostor.defaultConfig.voteSeconds),
+				flavour: flavour(raw?.flavour)
+			}),
+			fresh: freshFlavour<ImpostorPair>((p) => p.word)
+		},
+		npat: {
+			game: npat,
+			content: () => ({ content: null, flagged: false }),
+			config: (raw): Omit<NpatConfig, 'familyFilter'> => ({
+				rounds: clamp(raw?.rounds, 1, 10, npat.defaultConfig.rounds),
+				writeSeconds: clamp(raw?.writeSeconds, 20, 120, npat.defaultConfig.writeSeconds),
+				reviewSeconds: clamp(raw?.reviewSeconds, 15, 60, npat.defaultConfig.reviewSeconds)
+			})
+		},
+		samebrain: {
+			game: sameBrain,
+			content: () => ({ content: sameBrainPacks, flagged: false }),
+			config: (raw): Omit<SameBrainConfig, 'familyFilter'> & { flavour: number } => ({
+				rounds: clamp(raw?.rounds, 3, 12, sameBrain.defaultConfig.rounds),
+				writeSeconds: clamp(raw?.writeSeconds, 15, 60, sameBrain.defaultConfig.writeSeconds),
+				flavour: flavour(raw?.flavour)
+			}),
+			fresh: freshFlavour<string>((p) => p)
+		},
+		fakeit: {
+			game: fakeIt,
+			content: () => ({ content: fakeItPacks, flagged: false }),
+			config: (raw): Omit<FakeItConfig, 'familyFilter'> & { flavour: number } => ({
+				rounds: clamp(raw?.rounds, 3, 10, fakeIt.defaultConfig.rounds),
+				writeSeconds: clamp(raw?.writeSeconds, 20, 90, fakeIt.defaultConfig.writeSeconds),
+				voteSeconds: clamp(raw?.voteSeconds, 15, 60, fakeIt.defaultConfig.voteSeconds),
+				flavour: flavour(raw?.flavour)
+			}),
+			fresh: freshFlavour<FakeItPrompt>((p) => p.prompt)
 		}
 	};
 }

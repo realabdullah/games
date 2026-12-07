@@ -368,6 +368,18 @@ describe('word games', () => {
 		}
 	);
 
+	test.each([
+		['npat', 2],
+		['impostor', 3],
+		['samebrain', 3],
+		['fakeit', 3]
+	] as const)('%s starts with %i players', (gameId, minPlayers) => {
+		const host = rooms.create({ mode: 'party' });
+		for (let i = 0; i < minPlayers; i++) join(host.code, `P${i + 1}`);
+		start(host.session, gameId, { rounds: 3 });
+		expect(views.get(host.code)).toMatchObject({ phase: 'playing', gameId });
+	});
+
 	test('rematches pick words the room hasn’t had yet', () => {
 		const host = rooms.create({ mode: 'party' });
 		join(host.code, 'Ada');

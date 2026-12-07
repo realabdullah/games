@@ -19,6 +19,10 @@ One person opens the game on a big screen (a TV, or a shared screen on a video c
 - **Find It**: spot the number, emoji or odd one out in a grid before anyone else.
 - **Anagram Race**: unscramble the letters to find the word.
 - **Memory Grid**: remember which tiles lit up, then tap them back.
+- **Impostor**: everyone gets the same secret word except one impostor. Give a clue, then vote them out.
+- **Name, Place, Animal, Thing**: one letter, five categories. Unique answers score double, and players can challenge dubious entries.
+- **Same Brain**: type the first answer that comes to mind and match the crowd to score.
+- **Fake It**: write a convincing fake answer for an obscure fact, then spot the truth.
 
 Most games also work with everyone on their own screen, and some can be played solo.
 
